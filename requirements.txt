@@ -1,0 +1,9 @@
+# Exact versions, installed and tested on Python 3.12.
+# Install: python3.12 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+pytest==9.2.0
+ruff==0.17.6

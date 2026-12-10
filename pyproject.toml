@@ -1,0 +1,15 @@
+# Tool configuration only: the program is run from the repository root
+# (python -m shoplearn) and is not built as a distribution.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["lab08_core.py"]  # supplied file, kept unchanged
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
