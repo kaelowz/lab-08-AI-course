@@ -35,6 +35,11 @@ def check_days(value: object) -> int:
     return _integer("days", value, 1)
 
 
+def check_days_trained(value: object) -> int:
+    """Days already trained, as saved in a checkpoint: an integer >= 0."""
+    return _integer("days_trained", value, 0)
+
+
 def check_seed(value: object) -> int:
     """Seed of the run: an integer >= 0."""
     return _integer("seed", value, 0)
