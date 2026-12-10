@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest
+      - name: Smoke test of the program (train, resume, evaluate)
+        run: |
+          python -m shoplearn train --fee 200 --days 120 --seed 1 --out ck.json
+          python -m shoplearn train --fee 200 --days 80 --seed 1 --resume ck.json --out ck.json
+          python -m shoplearn evaluate ck.json
